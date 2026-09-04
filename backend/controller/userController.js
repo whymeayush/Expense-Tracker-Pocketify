@@ -3,13 +3,13 @@ import validator from "validator";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+const getJwtSecret = () => process.env.JWT_SECRET || "pocketify_super_secure_jwt_secret_key_2026_dev_prod";
+const TOKEN_EXPIRES = '7d';
 
-const JWT_SECRET='your_jwt_secret_key'; 
-const TOKEN_EXPIRES='24h';
-
-const createToken=(userId)=>{
-   return jwt.sign({id:userId},JWT_SECRET,{expiresIn:TOKEN_EXPIRES});
+const createToken = (userId) => {
+  return jwt.sign({ id: userId }, getJwtSecret(), { expiresIn: TOKEN_EXPIRES });
 };
+
 // Replace with your own secret key
 // register a user
 export async function registerUser(req, res) {

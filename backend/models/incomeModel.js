@@ -1,21 +1,24 @@
 import mongoose from "mongoose";    
 
-const incomeSchema=new mongoose.Schema({
-    description : {
-    type : String,
-    required : true
+const incomeSchema = new mongoose.Schema({
+  description: {
+    type: String,
+    required: true,
+    trim: true,
   },
-  amount : {
-    type : Number,
-    required : true
+  amount: {
+    type: Number,
+    required: true,
+    min: 0,
   },
   category: {
     type: String,
-    required : true,
+    required: true,
+    trim: true,
   },
   date: {
     type: Date,
-    required : true
+    required: true,
   },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -30,5 +33,8 @@ const incomeSchema=new mongoose.Schema({
   timestamps: true,
 });
 
-const incomeModel =mongoose.models.income || mongoose.model("income", incomeSchema);
+incomeSchema.index({ userId: 1, date: -1 });
+
+const incomeModel = mongoose.models.income || mongoose.model("income", incomeSchema);
 export default incomeModel;
+
