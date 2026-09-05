@@ -1,4 +1,20 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const cleanBaseUrl = (raw) => {
+  if (!raw) return 'http://localhost:4000/api';
+  let url = raw.trim();
+  // Prepend https:// if user omitted protocol
+  if (!/^https?:\/\//i.test(url) && !url.startsWith('/')) {
+    url = `https://${url}`;
+  }
+  // Remove trailing slashes
+  url = url.replace(/\/+$/, '');
+  // Automatically append /api if omitted
+  if (!url.endsWith('/api')) {
+    url = `${url}/api`;
+  }
+  return url;
+};
+
+const API_BASE_URL = cleanBaseUrl(import.meta.env.VITE_API_URL);
 
 class ApiService {
   constructor() {
@@ -56,7 +72,10 @@ class ApiService {
 
       return data;
     } catch (error) {
-      console.error(`API Error on [${options.method || 'GET'} ${endpoint}]:`, error.message);
+      console.error(`API Error on [${options.method || 'GET'} ${endpoint}]:`, error.message, 'Target URL:', url);
+      if (error.message === 'Failed to fetch' || error.name === 'TypeError') {
+        throw new Error(`Cannot reach server at ${this.baseUrl}. Check Render backend status or wait ~50s for free-tier wake-up.`);
+      }
       throw error;
     }
   }
