@@ -1,5 +1,10 @@
 const cleanBaseUrl = (raw) => {
-  if (!raw) return 'http://localhost:4000/api';
+  if (!raw) {
+    if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      return 'http://localhost:4000/api';
+    }
+    return 'https://expense-tracker-pocketify-1.onrender.com/api';
+  }
   let url = raw.trim();
   // Prepend https:// if user omitted protocol
   if (!/^https?:\/\//i.test(url) && !url.startsWith('/')) {
@@ -14,11 +19,13 @@ const cleanBaseUrl = (raw) => {
   return url;
 };
 
-const API_BASE_URL = cleanBaseUrl(import.meta.env.VITE_API_URL);
-
 class ApiService {
   constructor() {
-    this.baseUrl = API_BASE_URL;
+    this._baseUrl = null;
+  }
+
+  get baseUrl() {
+    return cleanBaseUrl(import.meta.env.VITE_API_URL);
   }
 
   getToken() {
