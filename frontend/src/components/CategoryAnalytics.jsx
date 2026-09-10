@@ -2,12 +2,12 @@ import React from 'react';
 import { PieChart, Tag, Sparkles, Layers, ShoppingBag, Utensils, Home, Zap, Film, Car, Briefcase, HeartPulse, MoreHorizontal } from 'lucide-react';
 
 const CATEGORY_COLORS = [
-  { text: 'text-emerald-400', bar: 'from-emerald-500 to-teal-400' },
-  { text: 'text-rose-400', bar: 'from-rose-500 to-pink-500' },
-  { text: 'text-teal-400', bar: 'from-teal-500 to-emerald-400' },
-  { text: 'text-amber-400', bar: 'from-amber-500 to-rose-400' },
-  { text: 'text-red-400', bar: 'from-red-500 to-rose-500' },
-  { text: 'text-emerald-300', bar: 'from-emerald-400 to-cyan-500' },
+  { text: 'text-white', bar: 'from-purple-500 via-purple-300 to-white' },
+  { text: 'text-purple-200', bar: 'from-purple-600 to-purple-400' },
+  { text: 'text-purple-300', bar: 'from-purple-700 to-purple-500' },
+  { text: 'text-purple-100', bar: 'from-purple-400 to-white' },
+  { text: 'text-white', bar: 'from-purple-800 to-purple-400' },
+  { text: 'text-purple-200', bar: 'from-purple-500 to-purple-200' },
 ];
 
 const getCategoryIcon = (name) => {
@@ -32,27 +32,27 @@ export const CategoryAnalytics = ({ categories = [], totalExpense = 0 }) => {
     }).format(val || 0);
 
   return (
-    <div className="glass-card rounded-2xl p-6 border border-emerald-500/20 relative">
+    <div className="glass-card rounded-2xl p-6 border border-purple-500/30 relative">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+          <div className="p-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-white">
             <PieChart className="w-4 h-4" />
           </div>
           <div>
             <h4 className="text-sm font-bold text-white">Expense Distribution</h4>
-            <p className="text-xs text-slate-400">Categorized breakdown of spending</p>
+            <p className="text-xs text-purple-200/80">Categorized breakdown of spending</p>
           </div>
         </div>
 
-        <span className="text-xs font-mono text-emerald-300 bg-[#09150f] px-2.5 py-1 rounded-xl border border-emerald-500/25">
+        <span className="text-xs font-mono font-bold text-white bg-[#180c33] px-2.5 py-1 rounded-xl border border-purple-400/30 shadow-sm">
           {categories.length} Categories
         </span>
       </div>
 
       {categories.length === 0 ? (
         <div className="py-8 text-center space-y-2">
-          <Layers className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-xs text-slate-400">No expense records found for this period.</p>
+          <Layers className="w-8 h-8 text-purple-400/40 mx-auto" />
+          <p className="text-xs text-purple-200">No expense records found for this period.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -65,21 +65,21 @@ export const CategoryAnalytics = ({ categories = [], totalExpense = 0 }) => {
               <div key={cat.category} className="space-y-1.5 group">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <div className={`p-1.5 rounded-lg bg-[#09150f] ${color.text} border border-emerald-500/20`}>
-                      <Icon className="w-3.5 h-3.5" />
+                    <div className={`p-1.5 rounded-lg bg-[#180c33] ${color.text} border border-purple-500/30`}>
+                      <Icon className="w-3.5 h-3.5 text-purple-300" />
                     </div>
-                    <span className="font-semibold text-slate-200 group-hover:text-white transition-colors">
+                    <span className="font-semibold text-purple-100 group-hover:text-white transition-colors">
                       {cat.category}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 font-mono">
-                    <span className="text-slate-100 font-bold">{formatCurrency(cat.amount)}</span>
-                    <span className="text-slate-400 text-[11px]">({pct}%)</span>
+                    <span className="text-white font-bold">{formatCurrency(cat.amount)}</span>
+                    <span className="text-purple-300 text-[11px]">({pct}%)</span>
                   </div>
                 </div>
 
                 {/* Meter Bar */}
-                <div className="w-full h-2 rounded-full bg-[#08130d] overflow-hidden relative border border-emerald-500/15">
+                <div className="w-full h-2 rounded-full bg-[#14082c] overflow-hidden relative border border-purple-500/20">
                   <div
                     className={`h-full rounded-full bg-gradient-to-r ${color.bar} transition-all duration-500 ease-out`}
                     style={{ width: `${Math.min(100, Math.max(3, pct))}%` }}
