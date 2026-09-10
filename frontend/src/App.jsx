@@ -9,11 +9,11 @@ const ProtectedRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#090514] flex flex-col items-center justify-center space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-rose-500 animate-spin flex items-center justify-center p-0.5">
-          <div className="w-full h-full bg-[#090514] rounded-[14px]"></div>
+      <div className="min-h-screen bg-[#060c09] flex flex-col items-center justify-center space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-rose-500 animate-spin flex items-center justify-center p-0.5">
+          <div className="w-full h-full bg-[#060c09] rounded-[14px]"></div>
         </div>
-        <p className="font-mono text-xs text-purple-300">Authenticating Pocketify Engine...</p>
+        <p className="font-mono text-xs text-emerald-400">Authenticating Pocketify Engine...</p>
       </div>
     );
   }

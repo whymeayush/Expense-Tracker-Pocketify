@@ -54,26 +54,26 @@ export const AuthPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#090514] text-slate-100 relative overflow-x-hidden selection:bg-purple-500/30 selection:text-rose-300">
+    <div className="min-h-screen bg-[#060c09] text-slate-100 relative overflow-x-hidden selection:bg-emerald-500/30 selection:text-rose-300">
       {/* Dynamic Ambient Background Mesh Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[650px] h-[650px] rounded-full bg-purple-600/15 blur-[160px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-[-10%] left-[-10%] w-[650px] h-[650px] rounded-full bg-emerald-600/15 blur-[160px] pointer-events-none animate-pulse-glow" />
       <div className="absolute top-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-rose-600/15 blur-[160px] pointer-events-none animate-pulse-glow" />
-      <div className="absolute bottom-[10%] left-[20%] w-[700px] h-[700px] rounded-full bg-purple-900/20 blur-[180px] pointer-events-none" />
+      <div className="absolute bottom-[10%] left-[20%] w-[700px] h-[700px] rounded-full bg-emerald-900/20 blur-[180px] pointer-events-none" />
 
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 w-full border-b border-purple-500/15 bg-[#090514]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 w-full border-b border-emerald-500/20 bg-[#060c09]/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 via-rose-500 to-pink-500 p-[1.5px] shadow-lg shadow-purple-900/40">
-              <div className="w-full h-full bg-[#0d071a] rounded-[14px] flex items-center justify-center">
-                <Wallet className="w-5 h-5 text-rose-400" />
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-rose-500 p-[1.5px] shadow-lg shadow-emerald-900/40">
+              <div className="w-full h-full bg-[#08150f] rounded-[14px] flex items-center justify-center">
+                <Wallet className="w-5 h-5 text-emerald-400" />
               </div>
             </div>
             <div>
               <span className="font-extrabold text-white text-lg tracking-tight flex items-center gap-2">
                 Pocketify
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   PRO
                 </span>
               </span>
@@ -83,16 +83,16 @@ export const AuthPage = () => {
 
           {/* Center Navigation Links */}
           <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-slate-300">
-            <a href="#what-we-do" className="hover:text-rose-400 transition-colors">
+            <a href="#what-we-do" className="hover:text-emerald-400 transition-colors">
               What We Do
             </a>
-            <a href="#simulator" className="hover:text-purple-400 transition-colors">
+            <a href="#simulator" className="hover:text-rose-400 transition-colors">
               Live Simulator
             </a>
-            <a href="#about-us" className="hover:text-rose-400 transition-colors">
+            <a href="#about-us" className="hover:text-emerald-400 transition-colors">
               About Us
             </a>
-            <a href="#faq" className="hover:text-purple-400 transition-colors">
+            <a href="#faq" className="hover:text-rose-400 transition-colors">
               FAQ
             </a>
           </nav>
@@ -121,7 +121,7 @@ export const AuthPage = () => {
       {/* Hero Section */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-16 text-center">
         {/* Top Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500/15 via-rose-500/15 to-purple-500/15 border border-purple-500/30 text-xs font-semibold text-purple-300 mb-6 shadow-sm">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/15 via-rose-500/15 to-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 mb-6 shadow-sm">
           <Sparkles className="w-3.5 h-3.5 text-rose-400" />
           <span>Next-Generation Financial Clarity & Control</span>
         </div>
@@ -129,7 +129,7 @@ export const AuthPage = () => {
         {/* Main Headline */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight max-w-4xl mx-auto leading-[1.1]">
           Master Your Wealth.{' '}
-          <span className="bg-gradient-to-r from-purple-400 via-rose-400 to-pink-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-rose-400 bg-clip-text text-transparent">
             Eliminate Financial Blindspots.
           </span>
         </h1>
@@ -156,7 +156,7 @@ export const AuthPage = () => {
             onClick={() => demoLogin()}
             className="w-full sm:w-auto px-6 py-3.5 rounded-2xl btn-secondary text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Zap className="w-4 h-4 text-rose-400" />
+            <Zap className="w-4 h-4 text-emerald-400" />
             <span>1-Click Instant Demo</span>
           </button>
         </div>
@@ -164,7 +164,7 @@ export const AuthPage = () => {
         {/* Trust Signals */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-slate-400">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-purple-400" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             <span>100% Free & Open</span>
           </div>
           <div className="flex items-center gap-2">
@@ -172,7 +172,7 @@ export const AuthPage = () => {
             <span>Bank-Grade Encryption</span>
           </div>
           <div className="flex items-center gap-2">
-            <FileSpreadsheet className="w-4 h-4 text-purple-400" />
+            <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
             <span>Excel Export Ready</span>
           </div>
           <div className="flex items-center gap-2">
@@ -190,8 +190,8 @@ export const AuthPage = () => {
       {/* What We Do Section */}
       <section id="what-we-do" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-300 mb-3">
-            <Layers className="w-3.5 h-3.5 text-purple-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 mb-3">
+            <Layers className="w-3.5 h-3.5 text-rose-400" />
             <span>Engineered for Maximum Impact</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -205,23 +205,23 @@ export const AuthPage = () => {
         {/* 4 Feature Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Card 1 */}
-          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
-              <BarChart3 className="w-6 h-6 text-purple-300" />
+          <div className="glass-card rounded-3xl p-8 border border-emerald-500/25 relative overflow-hidden group">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+              <BarChart3 className="w-6 h-6 text-emerald-300" />
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Real-Time Financial Health & Radial Gauges</h3>
             <p className="text-sm text-slate-300 leading-relaxed">
               Visualize your monthly income vs. expense ratio with precision Recharts gauge visualizers.
               Instantly understand your net retained savings percentage and cashflow velocity at a glance.
             </p>
-            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-purple-300 font-medium gap-2">
+            <div className="mt-6 pt-4 border-t border-emerald-500/20 flex items-center text-xs text-emerald-300 font-medium gap-2">
               <Sparkles className="w-4 h-4 text-rose-400" />
               <span>Multi-period filtering: Today, This Week, Monthly, Yearly</span>
             </div>
           </div>
 
           {/* Card 2 */}
-          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
+          <div className="glass-card rounded-3xl p-8 border border-rose-500/25 relative overflow-hidden group">
             <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-6 group-hover:scale-110 transition-transform">
               <ShieldCheck className="w-6 h-6 text-rose-300" />
             </div>
@@ -230,30 +230,30 @@ export const AuthPage = () => {
               Never get caught off guard by overspending. Pocketify automatically flags negative savings,
               triggers warning states, and pinpoints exactly which categories are eating into your emergency funds.
             </p>
-            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-rose-300 font-medium gap-2">
-              <Sparkles className="w-4 h-4 text-purple-400" />
+            <div className="mt-6 pt-4 border-t border-rose-500/20 flex items-center text-xs text-rose-300 font-medium gap-2">
+              <Sparkles className="w-4 h-4 text-emerald-400" />
               <span>Automated overspend diagnostics and budget preservation</span>
             </div>
           </div>
 
           {/* Card 3 */}
-          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
-              <PieChart className="w-6 h-6 text-purple-300" />
+          <div className="glass-card rounded-3xl p-8 border border-emerald-500/25 relative overflow-hidden group">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+              <PieChart className="w-6 h-6 text-emerald-300" />
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Smart Categorization & Spending Distribution</h3>
             <p className="text-sm text-slate-300 leading-relaxed">
               Every expense is categorized dynamically into food, housing, travel, investments, and discretionary buckets.
               Compare month-over-month shifts to optimize where your hard-earned capital goes.
             </p>
-            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-purple-300 font-medium gap-2">
+            <div className="mt-6 pt-4 border-t border-emerald-500/20 flex items-center text-xs text-emerald-300 font-medium gap-2">
               <Sparkles className="w-4 h-4 text-rose-400" />
               <span>Dynamic percent breakdown with high-contrast color mapping</span>
             </div>
           </div>
 
           {/* Card 4 */}
-          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
+          <div className="glass-card rounded-3xl p-8 border border-rose-500/25 relative overflow-hidden group">
             <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-6 group-hover:scale-110 transition-transform">
               <FileSpreadsheet className="w-6 h-6 text-rose-300" />
             </div>
@@ -262,8 +262,8 @@ export const AuthPage = () => {
               Need your reports for taxes, accountant reviews, or personal archiving? Generate and download
               clean, beautifully formatted Excel spreadsheets for income and expenses instantly.
             </p>
-            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-rose-300 font-medium gap-2">
-              <Sparkles className="w-4 h-4 text-purple-400" />
+            <div className="mt-6 pt-4 border-t border-rose-500/20 flex items-center text-xs text-rose-300 font-medium gap-2">
+              <Sparkles className="w-4 h-4 text-emerald-400" />
               <span>Direct Excel workbook generator with automated column headers</span>
             </div>
           </div>
@@ -272,11 +272,11 @@ export const AuthPage = () => {
 
       {/* About Us & Engineering Section */}
       <section id="about-us" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="glass-card rounded-3xl p-8 sm:p-12 lg:p-14 border border-purple-500/30 relative overflow-hidden">
+        <div className="glass-card rounded-3xl p-8 sm:p-12 lg:p-14 border border-emerald-500/30 relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-xs font-semibold text-purple-300">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300">
                 <Heart className="w-3.5 h-3.5 text-rose-400" />
                 <span>Our Philosophy & Craftsmanship</span>
               </div>
@@ -293,8 +293,8 @@ export const AuthPage = () => {
               </p>
 
               {/* Creator Info Box */}
-              <div className="p-4 rounded-2xl bg-[#140a24] border border-purple-500/20 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-rose-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+              <div className="p-4 rounded-2xl bg-[#0b1c13] border border-emerald-500/25 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-rose-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
                   AT
                 </div>
                 <div>
@@ -306,25 +306,25 @@ export const AuthPage = () => {
 
             {/* Right Metric Highlights */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
-                <span className="text-2xl sm:text-3xl font-black text-purple-300 font-mono">100%</span>
+              <div className="p-5 rounded-2xl bg-[#0a1810] border border-emerald-500/25 space-y-2">
+                <span className="text-2xl sm:text-3xl font-black text-emerald-300 font-mono">100%</span>
                 <h5 className="text-xs font-bold text-white">Zero Telemetry</h5>
                 <p className="text-[11px] text-slate-400">No third-party trackers or data harvesting.</p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
+              <div className="p-5 rounded-2xl bg-[#190a10] border border-rose-500/25 space-y-2">
                 <span className="text-2xl sm:text-3xl font-black text-rose-400 font-mono">&lt;50ms</span>
                 <h5 className="text-xs font-bold text-white">Instant Response</h5>
                 <p className="text-[11px] text-slate-400">Ultra-low latency database queries & updates.</p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
-                <span className="text-2xl sm:text-3xl font-black text-purple-300 font-mono">JWT</span>
+              <div className="p-5 rounded-2xl bg-[#0a1810] border border-emerald-500/25 space-y-2">
+                <span className="text-2xl sm:text-3xl font-black text-emerald-300 font-mono">JWT</span>
                 <h5 className="text-xs font-bold text-white">Secure Auth</h5>
                 <p className="text-[11px] text-slate-400">Encrypted token sessions with persistent security.</p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
+              <div className="p-5 rounded-2xl bg-[#190a10] border border-rose-500/25 space-y-2">
                 <span className="text-2xl sm:text-3xl font-black text-rose-400 font-mono">Free</span>
                 <h5 className="text-xs font-bold text-white">Always Accessible</h5>
                 <p className="text-[11px] text-slate-400">Unlimited incomes, expenses, and Excel exports.</p>
@@ -337,7 +337,7 @@ export const AuthPage = () => {
       {/* FAQ Section */}
       <section id="faq" className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-xs font-semibold text-purple-300 mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 mb-2">
             <HelpCircle className="w-3.5 h-3.5 text-rose-400" />
             <span>Got Questions?</span>
           </div>
@@ -348,22 +348,22 @@ export const AuthPage = () => {
           {faqs.map((faq, idx) => (
             <div
               key={idx}
-              className="glass-card rounded-2xl border border-purple-500/20 overflow-hidden transition-colors"
+              className="glass-card rounded-2xl border border-emerald-500/20 overflow-hidden transition-colors"
             >
               <button
                 type="button"
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white"
+                className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white cursor-pointer"
               >
                 <span>{faq.q}</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-purple-400 transition-transform ${
+                  className={`w-4 h-4 text-emerald-400 transition-transform ${
                     openFaq === idx ? 'rotate-180 text-rose-400' : ''
                   }`}
                 />
               </button>
               {openFaq === idx && (
-                <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-purple-500/10 pt-3">
+                <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-emerald-500/10 pt-3">
                   {faq.a}
                 </div>
               )}
@@ -374,7 +374,7 @@ export const AuthPage = () => {
 
       {/* Bottom CTA Banner */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <div className="glass-card rounded-3xl p-8 sm:p-14 border border-purple-500/30 relative overflow-hidden bg-gradient-to-r from-[#1d0b36] via-[#160829] to-[#240c2e]">
+        <div className="glass-card rounded-3xl p-8 sm:p-14 border border-emerald-500/30 relative overflow-hidden bg-gradient-to-r from-[#0d2217] via-[#091710] to-[#1e0a12]">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Ready to Take Control of Your Financial Future?
           </h2>
@@ -395,7 +395,7 @@ export const AuthPage = () => {
               onClick={() => demoLogin()}
               className="px-6 py-3.5 rounded-2xl btn-secondary text-sm font-semibold flex items-center gap-2 cursor-pointer"
             >
-              <Zap className="w-4 h-4 text-rose-400" />
+              <Zap className="w-4 h-4 text-emerald-400" />
               <span>Launch 1-Click Demo</span>
             </button>
           </div>
@@ -403,20 +403,20 @@ export const AuthPage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 w-full border-t border-purple-500/15 py-8 bg-[#070310]">
+      <footer className="relative z-10 w-full border-t border-emerald-500/20 py-8 bg-[#040806]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-purple-600 to-rose-500 flex items-center justify-center text-white">
+            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-emerald-500 to-rose-500 flex items-center justify-center text-white">
               <Wallet className="w-3.5 h-3.5" />
             </div>
             <span className="font-bold text-slate-200">Pocketify</span>
             <span>• Engineered by Ayush Tiwari</span>
           </div>
           <div className="flex items-center gap-6">
-            <button type="button" onClick={() => handleOpenAuth('login')} className="hover:text-purple-300">
+            <button type="button" onClick={() => handleOpenAuth('login')} className="hover:text-emerald-300 cursor-pointer">
               Sign In
             </button>
-            <button type="button" onClick={() => handleOpenAuth('register')} className="hover:text-rose-300">
+            <button type="button" onClick={() => handleOpenAuth('register')} className="hover:text-rose-300 cursor-pointer">
               Register
             </button>
             <a href="https://github.com/whymeayush/Expense-Tracker-Pocketify" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-white">

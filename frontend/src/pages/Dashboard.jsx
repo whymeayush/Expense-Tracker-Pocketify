@@ -158,9 +158,9 @@ export const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#090514] text-slate-100 relative selection:bg-purple-500/30 selection:text-rose-300">
+    <div className="min-h-screen bg-[#060c09] text-slate-100 relative selection:bg-emerald-500/30 selection:text-rose-300">
       {/* Background ambient lighting */}
-      <div className="fixed top-0 left-1/4 w-96 h-96 bg-purple-600/10 blur-[150px] pointer-events-none animate-pulse-glow" />
+      <div className="fixed top-0 left-1/4 w-96 h-96 bg-emerald-600/10 blur-[150px] pointer-events-none animate-pulse-glow" />
       <div className="fixed bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 blur-[150px] pointer-events-none animate-pulse-glow" />
 
       {/* Navigation Header */}
@@ -190,7 +190,7 @@ export const Dashboard = () => {
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
               Your financial pulse and spending analytics for{' '}
-              <span className="text-purple-300 font-semibold capitalize">{range}</span>.
+              <span className="text-emerald-400 font-semibold capitalize">{range}</span>.
             </p>
           </div>
 
@@ -201,9 +201,9 @@ export const Dashboard = () => {
                 setEditingTransaction(null);
                 setIsIncomeModalOpen(true);
               }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-900/30 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg shadow-emerald-900/30 transition-all cursor-pointer"
             >
-              <PlusCircle className="w-4 h-4 text-purple-200" />
+              <PlusCircle className="w-4 h-4 text-emerald-200" />
               Add Income
             </button>
             <button
@@ -220,10 +220,10 @@ export const Dashboard = () => {
             <button
               type="button"
               onClick={fetchData}
-              className="p-2.5 rounded-xl bg-[#140a24] hover:bg-[#1d0e34] text-slate-400 hover:text-white border border-purple-500/20 transition-colors cursor-pointer"
+              className="p-2.5 rounded-xl bg-[#09150f] hover:bg-[#0e2218] text-slate-400 hover:text-white border border-emerald-500/20 transition-colors cursor-pointer"
               title="Refresh Data"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-purple-400' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-emerald-400' : ''}`} />
             </button>
           </div>
         </div>
@@ -248,7 +248,7 @@ export const Dashboard = () => {
             amount={processedAnalytics.totalIncome}
             subtitle={`${metrics.incomeCount || 0} credits logged`}
             icon={TrendingUp}
-            variant="purple"
+            variant="emerald"
             badge="Income"
           />
           <StatCard
@@ -264,7 +264,7 @@ export const Dashboard = () => {
             amount={processedAnalytics.savings}
             subtitle={processedAnalytics.savings >= 0 ? 'Surplus wealth' : 'Deficit / Over budget'}
             icon={Wallet}
-            variant={processedAnalytics.savings >= 0 ? 'purple' : 'amber'}
+            variant={processedAnalytics.savings >= 0 ? 'emerald' : 'amber'}
             badge={processedAnalytics.savings >= 0 ? '+Positive' : '-Negative'}
           />
           <StatCard
@@ -273,7 +273,7 @@ export const Dashboard = () => {
             isCurrency={false}
             subtitle="Percentage retained"
             icon={Percent}
-            variant="purple"
+            variant="emerald"
             badge="Efficiency"
           />
         </div>

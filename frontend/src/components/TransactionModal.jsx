@@ -75,15 +75,15 @@ export const TransactionModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
-      <div className="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 border border-purple-500/30 shadow-2xl relative bg-gradient-to-b from-[#1b0d2f] to-[#0e071c]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+      <div className="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 border border-emerald-500/30 shadow-2xl relative bg-gradient-to-b from-[#102419] to-[#070e0a]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-purple-500/20">
+        <div className="flex items-center justify-between pb-4 border-b border-emerald-500/20">
           <div className="flex items-center gap-2.5">
             <div
               className={`p-2 rounded-xl border ${
                 isIncome
-                  ? 'bg-purple-500/20 text-purple-300 border-purple-500/30'
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                   : 'bg-rose-500/20 text-rose-300 border-rose-500/30'
               }`}
             >
@@ -101,7 +101,7 @@ export const TransactionModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-purple-500/20 transition-colors"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-emerald-500/20 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -119,14 +119,14 @@ export const TransactionModal = ({
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1.5">Description</label>
             <div className="relative">
-              <FileText className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <FileText className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 required
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={isIncome ? 'e.g. Monthly Salary, Freelance project' : 'e.g. Starbucks Coffee, Grocery run'}
-                className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-rose-500 transition-colors"
+                className="w-full bg-[#09150f]/80 border border-emerald-500/25 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-rose-500 transition-colors"
                 autoFocus
               />
             </div>
@@ -136,7 +136,7 @@ export const TransactionModal = ({
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">Amount (₹)</label>
               <div className="relative">
-                <span className="text-purple-400 absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm">₹</span>
+                <span className="text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm">₹</span>
                 <input
                   type="number"
                   step="any"
@@ -145,7 +145,7 @@ export const TransactionModal = ({
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="0.00"
-                  className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-8 pr-3 py-2 text-sm text-slate-100 font-mono placeholder:text-slate-600 focus:outline-none focus:border-rose-500 transition-colors"
+                  className="w-full bg-[#09150f]/80 border border-emerald-500/25 rounded-xl pl-8 pr-3 py-2 text-sm text-slate-100 font-mono placeholder:text-slate-600 focus:outline-none focus:border-rose-500 transition-colors"
                 />
               </div>
             </div>
@@ -153,13 +153,13 @@ export const TransactionModal = ({
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">Date</label>
               <div className="relative">
-                <Calendar className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Calendar className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="date"
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-rose-500 transition-colors"
+                  className="w-full bg-[#09150f]/80 border border-emerald-500/25 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-100 font-mono focus:outline-none focus:border-rose-500 transition-colors"
                 />
               </div>
             </div>
@@ -174,12 +174,12 @@ export const TransactionModal = ({
                   type="button"
                   key={cat}
                   onClick={() => setCategory(cat)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     category === cat
                       ? isIncome
-                        ? 'bg-purple-600 text-white shadow-md'
+                        ? 'bg-emerald-600 text-white shadow-md'
                         : 'bg-rose-600 text-white shadow-md'
-                      : 'bg-[#120722] text-slate-400 hover:text-slate-200 border border-purple-500/20'
+                      : 'bg-[#09150f] text-slate-400 hover:text-slate-200 border border-emerald-500/20'
                   }`}
                 >
                   {cat}
@@ -187,23 +187,23 @@ export const TransactionModal = ({
               ))}
             </div>
             <div className="relative">
-              <Tag className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Tag className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="Or type custom category..."
-                className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-rose-500 transition-colors"
+                className="w-full bg-[#09150f]/80 border border-emerald-500/25 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-rose-500 transition-colors"
               />
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-3 flex items-center justify-end gap-2 border-t border-purple-500/20">
+          <div className="pt-3 flex items-center justify-end gap-2 border-t border-emerald-500/20">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-purple-500/15 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-emerald-500/15 transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -212,7 +212,7 @@ export const TransactionModal = ({
               disabled={loading}
               className={`px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg transition-all cursor-pointer ${
                 isIncome
-                  ? 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-purple-900/40'
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-900/40'
                   : 'bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 shadow-rose-900/40'
               } disabled:opacity-50`}
             >

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, ArrowDownRight, TrendingUp, TrendingDown, DollarSign } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, DollarSign } from 'lucide-react';
 
 export const StatCard = ({
   title,
@@ -9,39 +9,32 @@ export const StatCard = ({
   icon: Icon,
   trend,
   trendLabel,
-  variant = 'purple', // 'purple' | 'rose' | 'emerald' | 'amber'
+  variant = 'emerald', // 'emerald' | 'rose' | 'amber'
   badge,
 }) => {
   const getVariantStyles = () => {
     switch (variant) {
-      case 'purple':
+      case 'emerald':
         return {
-          glow: 'border-purple-500/30 hover:border-purple-500/55 shadow-purple-950/40',
-          iconBg: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-          accent: 'text-purple-300',
-          bgGradient: 'from-[#1c0e32]/60 to-[#0e071c]/90',
+          glow: 'border-emerald-500/30 hover:border-emerald-500/55 shadow-emerald-950/40',
+          iconBg: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30',
+          accent: 'text-emerald-400',
+          bgGradient: 'from-[#0b241c]/70 to-[#08150f]/90',
         };
       case 'rose':
         return {
           glow: 'border-rose-500/30 hover:border-rose-500/55 shadow-rose-950/40',
-          iconBg: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+          iconBg: 'bg-rose-500/15 text-rose-300 border border-rose-500/30',
           accent: 'text-rose-400',
-          bgGradient: 'from-[#290d1f]/60 to-[#0e071c]/90',
-        };
-      case 'emerald':
-        return {
-          glow: 'border-emerald-500/30 hover:border-emerald-500/55 shadow-emerald-950/40',
-          iconBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-          accent: 'text-emerald-400',
-          bgGradient: 'from-[#0b241c]/60 to-[#0e071c]/90',
+          bgGradient: 'from-[#290d1f]/70 to-[#08150f]/90',
         };
       case 'amber':
       default:
         return {
           glow: 'border-amber-500/30 hover:border-amber-500/55 shadow-amber-950/40',
-          iconBg: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          iconBg: 'bg-amber-500/15 text-amber-300 border border-amber-500/30',
           accent: 'text-amber-400',
-          bgGradient: 'from-[#271d0b]/60 to-[#0e071c]/90',
+          bgGradient: 'from-[#271d0b]/70 to-[#08150f]/90',
         };
     }
   };
@@ -82,12 +75,12 @@ export const StatCard = ({
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-purple-500/15 flex items-center justify-between text-xs">
+      <div className="mt-4 pt-3 border-t border-emerald-500/15 flex items-center justify-between text-xs">
         <span className="text-slate-400">{subtitle || 'In selected period'}</span>
         {trend !== undefined && (
           <span
             className={`flex items-center gap-1 font-semibold ${
-              trend >= 0 ? 'text-purple-300' : 'text-rose-400'
+              trend >= 0 ? 'text-emerald-400' : 'text-rose-400'
             }`}
           >
             {trend >= 0 ? (
