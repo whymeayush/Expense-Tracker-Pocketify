@@ -1,279 +1,438 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { TerminalAuth } from '../components/TerminalAuth';
-import { Terminal, Sparkles, Wallet, Lock, Mail, User, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
+import AuthModal from '../components/AuthModal';
+import InteractiveSimulator from '../components/InteractiveSimulator';
+import {
+  Wallet,
+  Sparkles,
+  TrendingUp,
+  ShieldCheck,
+  Zap,
+  BarChart3,
+  FileSpreadsheet,
+  Layers,
+  ArrowRight,
+  ChevronDown,
+  CheckCircle2,
+  Lock,
+  PieChart,
+  Target,
+  Code2,
+  Heart,
+  HelpCircle,
+  ExternalLink
+} from 'lucide-react';
 
 export const AuthPage = () => {
-  const { login, register, demoLogin, authError } = useAuth();
-  const [mode, setMode] = useState('terminal'); // 'terminal' | 'gui'
-  const [isLogin, setIsLogin] = useState(true);
+  const { demoLogin } = useAuth();
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
+  const [openFaq, setOpenFaq] = useState(null);
 
-  // Form states
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  const handleFormSubmit = async (e) => {
-    e.preventDefault();
-    setErrorMsg('');
-    setSubmitting(true);
-
-    if (isLogin) {
-      const res = await login(email, password, rememberMe);
-      if (!res.success) {
-        setErrorMsg(res.error || 'Failed to login');
-      }
-    } else {
-      if (password.length < 8) {
-        setErrorMsg('Password must be at least 8 characters long');
-        setSubmitting(false);
-        return;
-      }
-      const res = await register(name, email, password, rememberMe);
-      if (!res.success) {
-        setErrorMsg(res.error || 'Failed to register');
-      }
-    }
-    setSubmitting(false);
+  const handleOpenAuth = (mode = 'login') => {
+    setAuthMode(mode);
+    setAuthModalOpen(true);
   };
 
-  return (
-    <div className="min-h-screen bg-[#080c14] relative flex flex-col justify-between overflow-hidden">
-      {/* Background Ambient Glowing Orbs */}
-      <div className="absolute top-[-15%] left-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[130px] pointer-events-none animate-pulse-glow" />
-      <div className="absolute bottom-[-15%] right-[-10%] w-[600px] h-[600px] rounded-full bg-indigo-500/10 blur-[150px] pointer-events-none animate-pulse-glow" />
-      <div className="absolute top-[40%] right-[30%] w-[350px] h-[350px] rounded-full bg-rose-500/5 blur-[120px] pointer-events-none" />
+  const faqs = [
+    {
+      q: 'What makes Pocketify different from typical expense trackers?',
+      a: 'Pocketify is built with a bespoke, zero-bloat architecture. It gives you instant real-time financial health analytics, automated deficit protection, interactive gauges, and direct one-click Excel exports without ads or invasive tracking.'
+    },
+    {
+      q: 'Is my financial data secure and private?',
+      a: 'Absolutely. We enforce token-based authenticated encryption, hashed passwords, and private isolated databases for every user. Your data is never sold, shared, or scanned by third parties.'
+    },
+    {
+      q: 'Can I export my income and expense reports?',
+      a: 'Yes! Pocketify includes built-in Excel (.xlsx) export capabilities for both income streams and expense categories, making monthly budgeting and tax preparation effortless.'
+    },
+    {
+      q: 'Can I test Pocketify before creating an account?',
+      a: 'Yes, we provide an Instant 1-Click Demo account that loads sample financial data immediately so you can experience all analytics and features with zero setup.'
+    }
+  ];
 
-      {/* Top Header */}
-      <header className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-[1px] shadow-lg shadow-emerald-500/20">
-            <div className="w-full h-full bg-[#0d1322] rounded-[11px] flex items-center justify-center">
-              <Wallet className="w-5 h-5 text-emerald-400" />
+  return (
+    <div className="min-h-screen bg-[#090514] text-slate-100 relative overflow-x-hidden selection:bg-purple-500/30 selection:text-rose-300">
+      {/* Dynamic Ambient Background Mesh Glows */}
+      <div className="absolute top-[-10%] left-[-10%] w-[650px] h-[650px] rounded-full bg-purple-600/15 blur-[160px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-rose-600/15 blur-[160px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute bottom-[10%] left-[20%] w-[700px] h-[700px] rounded-full bg-purple-900/20 blur-[180px] pointer-events-none" />
+
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-40 w-full border-b border-purple-500/15 bg-[#090514]/80 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+          {/* Brand Logo */}
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 via-rose-500 to-pink-500 p-[1.5px] shadow-lg shadow-purple-900/40">
+              <div className="w-full h-full bg-[#0d071a] rounded-[14px] flex items-center justify-center">
+                <Wallet className="w-5 h-5 text-rose-400" />
+              </div>
+            </div>
+            <div>
+              <span className="font-extrabold text-white text-lg tracking-tight flex items-center gap-2">
+                Pocketify
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  PRO
+                </span>
+              </span>
+              <p className="text-[11px] text-slate-400 hidden sm:block">Intelligent Wealth & Expense Intelligence</p>
             </div>
           </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-              Pocketify
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono font-medium border border-emerald-500/30">
-                v2.4
-              </span>
-            </h1>
-            <p className="text-xs text-slate-400">Personal Finance & Terminal Engine</p>
-          </div>
-        </div>
 
-        {/* View Switcher Pill */}
-        <div className="flex items-center bg-[#0f172a]/90 backdrop-blur-md p-1 rounded-xl border border-slate-800 shadow-inner">
-          <button
-            type="button"
-            onClick={() => setMode('terminal')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              mode === 'terminal'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            Terminal Auth
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('gui')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              mode === 'gui'
-                ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            Visual GUI
-          </button>
+          {/* Center Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8 text-xs font-medium text-slate-300">
+            <a href="#what-we-do" className="hover:text-rose-400 transition-colors">
+              What We Do
+            </a>
+            <a href="#simulator" className="hover:text-purple-400 transition-colors">
+              Live Simulator
+            </a>
+            <a href="#about-us" className="hover:text-rose-400 transition-colors">
+              About Us
+            </a>
+            <a href="#faq" className="hover:text-purple-400 transition-colors">
+              FAQ
+            </a>
+          </nav>
+
+          {/* Action Buttons */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleOpenAuth('login')}
+              className="px-4 py-2 rounded-xl btn-secondary text-xs font-semibold cursor-pointer"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenAuth('register')}
+              className="px-4 sm:px-5 py-2 rounded-xl btn-primary text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Get Started</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col justify-center items-center">
-        {mode === 'terminal' ? (
-          <div className="w-full max-w-3xl space-y-4">
-            <div className="text-center space-y-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <Zap className="w-3.5 h-3.5" /> Interactive Command-Line Authentication
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Control Your Wealth from the Terminal
+      {/* Hero Section */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-16 text-center">
+        {/* Top Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500/15 via-rose-500/15 to-purple-500/15 border border-purple-500/30 text-xs font-semibold text-purple-300 mb-6 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-rose-400" />
+          <span>Next-Generation Financial Clarity & Control</span>
+        </div>
+
+        {/* Main Headline */}
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight max-w-4xl mx-auto leading-[1.1]">
+          Master Your Wealth.{' '}
+          <span className="bg-gradient-to-r from-purple-400 via-rose-400 to-pink-400 bg-clip-text text-transparent">
+            Eliminate Financial Blindspots.
+          </span>
+        </h1>
+
+        {/* Subtitle */}
+        <p className="mt-6 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Say goodbye to messy spreadsheets and clunky budgeting apps. Pocketify delivers real-time
+          cashflow analytics, automated deficit defense, and intelligent categorization in one stunning GUI.
+        </p>
+
+        {/* CTAs */}
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => handleOpenAuth('register')}
+            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl btn-primary text-sm font-bold flex items-center justify-center gap-2 cursor-pointer shadow-xl shadow-rose-900/30"
+          >
+            <span>Start Tracking Free</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => demoLogin()}
+            className="w-full sm:w-auto px-6 py-3.5 rounded-2xl btn-secondary text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Zap className="w-4 h-4 text-rose-400" />
+            <span>1-Click Instant Demo</span>
+          </button>
+        </div>
+
+        {/* Trust Signals */}
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-slate-400">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-purple-400" />
+            <span>100% Free & Open</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-rose-400" />
+            <span>Bank-Grade Encryption</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <FileSpreadsheet className="w-4 h-4 text-purple-400" />
+            <span>Excel Export Ready</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Zap className="w-4 h-4 text-rose-400" />
+            <span>Zero Configuration Required</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Simulator Section */}
+      <section id="simulator" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <InteractiveSimulator onOpenAuth={handleOpenAuth} />
+      </section>
+
+      {/* What We Do Section */}
+      <section id="what-we-do" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-300 mb-3">
+            <Layers className="w-3.5 h-3.5 text-purple-400" />
+            <span>Engineered for Maximum Impact</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            What We Do: Pure Financial Empowerment
+          </h2>
+          <p className="mt-3 text-sm text-slate-400">
+            Every feature in Pocketify is designed to give you instant visibility, accurate insights, and peace of mind.
+          </p>
+        </div>
+
+        {/* 4 Feature Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Card 1 */}
+          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
+              <BarChart3 className="w-6 h-6 text-purple-300" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">Real-Time Financial Health & Radial Gauges</h3>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Visualize your monthly income vs. expense ratio with precision Recharts gauge visualizers.
+              Instantly understand your net retained savings percentage and cashflow velocity at a glance.
+            </p>
+            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-purple-300 font-medium gap-2">
+              <Sparkles className="w-4 h-4 text-rose-400" />
+              <span>Multi-period filtering: Today, This Week, Monthly, Yearly</span>
+            </div>
+          </div>
+
+          {/* Card 2 */}
+          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-6 group-hover:scale-110 transition-transform">
+              <ShieldCheck className="w-6 h-6 text-rose-300" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">Proactive Deficit Shield & Warning System</h3>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Never get caught off guard by overspending. Pocketify automatically flags negative savings,
+              triggers warning states, and pinpoints exactly which categories are eating into your emergency funds.
+            </p>
+            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-rose-300 font-medium gap-2">
+              <Sparkles className="w-4 h-4 text-purple-400" />
+              <span>Automated overspend diagnostics and budget preservation</span>
+            </div>
+          </div>
+
+          {/* Card 3 */}
+          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
+              <PieChart className="w-6 h-6 text-purple-300" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">Smart Categorization & Spending Distribution</h3>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Every expense is categorized dynamically into food, housing, travel, investments, and discretionary buckets.
+              Compare month-over-month shifts to optimize where your hard-earned capital goes.
+            </p>
+            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-purple-300 font-medium gap-2">
+              <Sparkles className="w-4 h-4 text-rose-400" />
+              <span>Dynamic percent breakdown with high-contrast color mapping</span>
+            </div>
+          </div>
+
+          {/* Card 4 */}
+          <div className="glass-card rounded-3xl p-8 border border-purple-500/25 relative overflow-hidden group">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-6 group-hover:scale-110 transition-transform">
+              <FileSpreadsheet className="w-6 h-6 text-rose-300" />
+            </div>
+            <h3 className="text-xl font-bold text-white mb-2">1-Click Professional Excel & CSV Reports</h3>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Need your reports for taxes, accountant reviews, or personal archiving? Generate and download
+              clean, beautifully formatted Excel spreadsheets for income and expenses instantly.
+            </p>
+            <div className="mt-6 pt-4 border-t border-purple-500/20 flex items-center text-xs text-rose-300 font-medium gap-2">
+              <Sparkles className="w-4 h-4 text-purple-400" />
+              <span>Direct Excel workbook generator with automated column headers</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Us & Engineering Section */}
+      <section id="about-us" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="glass-card rounded-3xl p-8 sm:p-12 lg:p-14 border border-purple-500/30 relative overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-xs font-semibold text-purple-300">
+                <Heart className="w-3.5 h-3.5 text-rose-400" />
+                <span>Our Philosophy & Craftsmanship</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                About Pocketify & Our Mission
               </h2>
-              <p className="text-sm text-slate-400 max-w-lg mx-auto">
-                Type <code className="text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">demo</code> for instant access, or authenticate with shell commands.
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Pocketify was born out of frustration with existing financial tools—which are either cluttered with
+                predatory ads, locked behind paywalls, or painfully slow to use.
               </p>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                We believe everyone deserves complete, sovereign control over their money. Pocketify is engineered to
+                be fast, private, and visually inspiring—turning mundane expense tracking into an engaging, empowering daily habit.
+              </p>
+
+              {/* Creator Info Box */}
+              <div className="p-4 rounded-2xl bg-[#140a24] border border-purple-500/20 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-rose-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                  AT
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white">Engineered & Maintained by Ayush Tiwari</h4>
+                  <p className="text-xs text-slate-400">Full-Stack MERN Architecture • High-Performance Web Engine</p>
+                </div>
+              </div>
             </div>
 
-            <TerminalAuth onToggleToGui={() => setMode('gui')} />
+            {/* Right Metric Highlights */}
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
+                <span className="text-2xl sm:text-3xl font-black text-purple-300 font-mono">100%</span>
+                <h5 className="text-xs font-bold text-white">Zero Telemetry</h5>
+                <p className="text-[11px] text-slate-400">No third-party trackers or data harvesting.</p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
+                <span className="text-2xl sm:text-3xl font-black text-rose-400 font-mono">&lt;50ms</span>
+                <h5 className="text-xs font-bold text-white">Instant Response</h5>
+                <p className="text-[11px] text-slate-400">Ultra-low latency database queries & updates.</p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
+                <span className="text-2xl sm:text-3xl font-black text-purple-300 font-mono">JWT</span>
+                <h5 className="text-xs font-bold text-white">Secure Auth</h5>
+                <p className="text-[11px] text-slate-400">Encrypted token sessions with persistent security.</p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#130823] border border-purple-500/20 space-y-2">
+                <span className="text-2xl sm:text-3xl font-black text-rose-400 font-mono">Free</span>
+                <h5 className="text-xs font-bold text-white">Always Accessible</h5>
+                <p className="text-[11px] text-slate-400">Unlimited incomes, expenses, and Excel exports.</p>
+              </div>
+            </div>
           </div>
-        ) : (
-          <div className="w-full max-w-md">
-            {/* Visual Glassmorphic Form */}
-            <div className="glass-card rounded-2xl p-8 border border-slate-700/60 shadow-2xl relative">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h2 className="text-2xl font-bold text-white tracking-tight">
-                    {isLogin ? 'Welcome Back' : 'Create Account'}
-                  </h2>
-                  <p className="text-xs text-slate-400 mt-1">
-                    {isLogin ? 'Enter your credentials to access your financial dashboard' : 'Join Pocketify and master your financial flow'}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setMode('terminal')}
-                  className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-emerald-400 border border-slate-700 transition-colors"
-                  title="Switch to Terminal"
-                >
-                  <Terminal className="w-4 h-4" />
-                </button>
-              </div>
+        </div>
+      </section>
 
-              {/* Toggle Login/Register Tabs */}
-              <div className="grid grid-cols-2 p-1 bg-slate-900/80 rounded-xl mb-6 border border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsLogin(true);
-                    setErrorMsg('');
-                  }}
-                  className={`py-2 text-xs font-semibold rounded-lg transition-all ${
-                    isLogin
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold shadow-md'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsLogin(false);
-                    setErrorMsg('');
-                  }}
-                  className={`py-2 text-xs font-semibold rounded-lg transition-all ${
-                    !isLogin
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold shadow-md'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  Register
-                </button>
-              </div>
+      {/* FAQ Section */}
+      <section id="faq" className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-xs font-semibold text-purple-300 mb-2">
+            <HelpCircle className="w-3.5 h-3.5 text-rose-400" />
+            <span>Got Questions?</span>
+          </div>
+          <h2 className="text-3xl font-extrabold text-white">Frequently Asked Questions</h2>
+        </div>
 
-              {(errorMsg || authError) && (
-                <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                  {errorMsg || authError}
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => (
+            <div
+              key={idx}
+              className="glass-card rounded-2xl border border-purple-500/20 overflow-hidden transition-colors"
+            >
+              <button
+                type="button"
+                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white"
+              >
+                <span>{faq.q}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-purple-400 transition-transform ${
+                    openFaq === idx ? 'rotate-180 text-rose-400' : ''
+                  }`}
+                />
+              </button>
+              {openFaq === idx && (
+                <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-purple-500/10 pt-3">
+                  {faq.a}
                 </div>
               )}
-
-              <form onSubmit={handleFormSubmit} className="space-y-4">
-                {!isLogin && (
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
-                    <div className="relative">
-                      <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Ayush Tiwari"
-                        className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="ayush@pocketify.io"
-                      className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-slate-400 py-1">
-                  <label className="flex items-center gap-2 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500/20"
-                    />
-                    <span>Remember Me (Persistent Storage)</span>
-                  </label>
-                  <span className="text-[11px] font-mono text-slate-500">
-                    {rememberMe ? 'localStorage' : 'sessionStorage'}
-                  </span>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  {submitting ? (
-                    'Processing...'
-                  ) : (
-                    <>
-                      {isLogin ? 'Sign In to Dashboard' : 'Create Account'}
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </form>
-
-              {/* 1-Click Demo Button */}
-              <div className="mt-5 pt-5 border-t border-slate-800/80 text-center">
-                <button
-                  type="button"
-                  onClick={() => demoLogin()}
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-emerald-400 border border-slate-700/80 text-xs font-medium transition-all flex items-center justify-center gap-2"
-                >
-                  <Zap className="w-3.5 h-3.5 text-emerald-400" />
-                  Quick Explore (Instant 1-Click Demo)
-                </button>
-              </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Bottom CTA Banner */}
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div className="glass-card rounded-3xl p-8 sm:p-14 border border-purple-500/30 relative overflow-hidden bg-gradient-to-r from-[#1d0b36] via-[#160829] to-[#240c2e]">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Ready to Take Control of Your Financial Future?
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+            Join Pocketify today and experience financial tracking the way it was always meant to be.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => handleOpenAuth('register')}
+              className="px-8 py-3.5 rounded-2xl btn-primary text-sm font-bold flex items-center gap-2 cursor-pointer shadow-lg shadow-rose-900/40"
+            >
+              <span>Create Free Account</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => demoLogin()}
+              className="px-6 py-3.5 rounded-2xl btn-secondary text-sm font-semibold flex items-center gap-2 cursor-pointer"
+            >
+              <Zap className="w-4 h-4 text-rose-400" />
+              <span>Launch 1-Click Demo</span>
+            </button>
           </div>
-        )}
-      </main>
+        </div>
+      </section>
 
       {/* Footer */}
-      <footer className="relative z-10 w-full py-4 text-center text-xs text-slate-500 border-t border-slate-900">
-        Pocketify Expense Tracker • Engineered by Ayush Tiwari • Safe & Encrypted
+      <footer className="relative z-10 w-full border-t border-purple-500/15 py-8 bg-[#070310]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-purple-600 to-rose-500 flex items-center justify-center text-white">
+              <Wallet className="w-3.5 h-3.5" />
+            </div>
+            <span className="font-bold text-slate-200">Pocketify</span>
+            <span>• Engineered by Ayush Tiwari</span>
+          </div>
+          <div className="flex items-center gap-6">
+            <button type="button" onClick={() => handleOpenAuth('login')} className="hover:text-purple-300">
+              Sign In
+            </button>
+            <button type="button" onClick={() => handleOpenAuth('register')} className="hover:text-rose-300">
+              Register
+            </button>
+            <a href="https://github.com/whymeayush/Expense-Tracker-Pocketify" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-white">
+              <span>GitHub</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        </div>
       </footer>
+
+      {/* Dynamic Auth Modal (Login / Register) */}
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        initialMode={authMode}
+      />
     </div>
   );
 };

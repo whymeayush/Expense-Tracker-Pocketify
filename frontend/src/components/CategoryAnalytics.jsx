@@ -2,12 +2,12 @@ import React from 'react';
 import { PieChart, Tag, Sparkles, Layers, ShoppingBag, Utensils, Home, Zap, Film, Car, Briefcase, HeartPulse, MoreHorizontal } from 'lucide-react';
 
 const CATEGORY_COLORS = [
-  { bg: 'bg-emerald-500', text: 'text-emerald-400', bar: 'from-emerald-500 to-teal-400' },
-  { bg: 'bg-rose-500', text: 'text-rose-400', bar: 'from-rose-500 to-pink-500' },
-  { bg: 'bg-indigo-500', text: 'text-indigo-400', bar: 'from-indigo-500 to-purple-500' },
-  { bg: 'bg-amber-500', text: 'text-amber-400', bar: 'from-amber-500 to-yellow-400' },
-  { bg: 'bg-cyan-500', text: 'text-cyan-400', bar: 'from-cyan-500 to-blue-400' },
-  { bg: 'bg-fuchsia-500', text: 'text-fuchsia-400', bar: 'from-fuchsia-500 to-pink-400' },
+  { text: 'text-purple-400', bar: 'from-purple-600 to-indigo-500' },
+  { text: 'text-rose-400', bar: 'from-rose-500 to-pink-500' },
+  { text: 'text-fuchsia-400', bar: 'from-fuchsia-500 to-purple-500' },
+  { text: 'text-amber-400', bar: 'from-amber-500 to-rose-400' },
+  { text: 'text-pink-400', bar: 'from-pink-500 to-rose-500' },
+  { text: 'text-violet-400', bar: 'from-violet-500 to-purple-500' },
 ];
 
 const getCategoryIcon = (name) => {
@@ -32,19 +32,19 @@ export const CategoryAnalytics = ({ categories = [], totalExpense = 0 }) => {
     }).format(val || 0);
 
   return (
-    <div className="glass-card rounded-2xl p-6 border border-slate-800 relative">
+    <div className="glass-card rounded-2xl p-6 border border-purple-500/20 relative">
       <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300">
             <PieChart className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-white">Expense Distribution</h4>
+            <h4 className="text-sm font-bold text-white">Expense Distribution</h4>
             <p className="text-xs text-slate-400">Categorized breakdown of spending</p>
           </div>
         </div>
 
-        <span className="text-xs font-mono text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700">
+        <span className="text-xs font-mono text-purple-300 bg-[#140a24] px-2.5 py-1 rounded-xl border border-purple-500/25">
           {categories.length} Categories
         </span>
       </div>
@@ -65,21 +65,21 @@ export const CategoryAnalytics = ({ categories = [], totalExpense = 0 }) => {
               <div key={cat.category} className="space-y-1.5 group">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <div className={`p-1.5 rounded-lg bg-slate-800/80 ${color.text} border border-slate-700`}>
+                    <div className={`p-1.5 rounded-lg bg-[#140a24] ${color.text} border border-purple-500/20`}>
                       <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <span className="font-medium text-slate-200 group-hover:text-white transition-colors">
+                    <span className="font-semibold text-slate-200 group-hover:text-white transition-colors">
                       {cat.category}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 font-mono">
-                    <span className="text-slate-100 font-semibold">{formatCurrency(cat.amount)}</span>
+                    <span className="text-slate-100 font-bold">{formatCurrency(cat.amount)}</span>
                     <span className="text-slate-400 text-[11px]">({pct}%)</span>
                   </div>
                 </div>
 
                 {/* Meter Bar */}
-                <div className="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden relative">
+                <div className="w-full h-2 rounded-full bg-[#120722] overflow-hidden relative border border-purple-500/15">
                   <div
                     className={`h-full rounded-full bg-gradient-to-r ${color.bar} transition-all duration-500 ease-out`}
                     style={{ width: `${Math.min(100, Math.max(3, pct))}%` }}

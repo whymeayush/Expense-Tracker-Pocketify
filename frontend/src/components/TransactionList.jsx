@@ -6,10 +6,7 @@ import {
   Trash2,
   Edit,
   Layers,
-  Filter,
-  Calendar,
-  Tag,
-  CheckCircle2
+  Tag
 } from 'lucide-react';
 
 export const TransactionList = ({
@@ -43,36 +40,36 @@ export const TransactionList = ({
   });
 
   return (
-    <div className="glass-card rounded-2xl p-6 border border-slate-800 relative">
+    <div className="glass-card rounded-2xl p-6 border border-purple-500/20 relative">
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h4 className="text-base font-bold text-white tracking-tight">Recent Transactions</h4>
-          <p className="text-xs text-slate-400">Manage and inspect your financial records</p>
+          <h4 className="text-base font-bold text-white tracking-tight">Recent Financial Records</h4>
+          <p className="text-xs text-slate-400">Manage and inspect all credit and debit entries</p>
         </div>
 
         <div className="flex items-center gap-2">
           {/* Search Box */}
           <div className="relative flex-1 sm:w-48">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search description..."
-              className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
+              placeholder="Search record..."
+              className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-rose-500 transition-colors"
             />
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs">
+          <div className="flex items-center bg-[#120722] p-1 rounded-xl border border-purple-500/20 text-xs">
             {['all', 'income', 'expense'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`capitalize px-2.5 py-1 rounded-lg transition-all ${
                   activeTab === tab
-                    ? 'bg-slate-800 text-white font-semibold shadow-sm'
+                    ? 'bg-gradient-to-r from-purple-600 to-rose-600 text-white font-bold shadow-sm'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -85,19 +82,19 @@ export const TransactionList = ({
 
       {/* Transaction Table / List */}
       {isLoading ? (
-        <div className="py-12 text-center text-slate-500 text-xs font-mono">
-          Loading transactions...
+        <div className="py-12 text-center text-purple-400 text-xs font-mono animate-pulse">
+          Retrieving encrypted financial stream...
         </div>
       ) : filteredTransactions.length === 0 ? (
         <div className="py-12 text-center space-y-2">
-          <Layers className="w-8 h-8 text-slate-600 mx-auto" />
+          <Layers className="w-8 h-8 text-purple-400/40 mx-auto" />
           <p className="text-xs text-slate-400">No transactions match the filter criteria.</p>
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800/80 text-[11px] font-mono text-slate-500 uppercase tracking-wider">
+              <tr className="border-b border-purple-500/15 text-[11px] font-mono text-slate-500 uppercase tracking-wider">
                 <th className="pb-3 pl-2">Transaction</th>
                 <th className="pb-3 px-3">Category</th>
                 <th className="pb-3 px-3">Date</th>
@@ -105,13 +102,13 @@ export const TransactionList = ({
                 <th className="pb-3 pr-2 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-xs">
+            <tbody className="divide-y divide-purple-500/10 text-xs">
               {filteredTransactions.map((tx) => {
                 const isIncome = tx.type === 'income';
                 return (
                   <tr
                     key={tx._id || tx.id}
-                    className="hover:bg-slate-800/30 transition-colors group"
+                    className="hover:bg-purple-900/15 transition-colors group"
                   >
                     {/* Description + Type Icon */}
                     <td className="py-3 pl-2">
@@ -119,8 +116,8 @@ export const TransactionList = ({
                         <div
                           className={`p-2 rounded-xl border ${
                             isIncome
-                              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                              : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                              ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+                              : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
                           }`}
                         >
                           {isIncome ? (
@@ -140,8 +137,8 @@ export const TransactionList = ({
 
                     {/* Category Badge */}
                     <td className="py-3 px-3">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60">
-                        <Tag className="w-2.5 h-2.5 text-slate-400" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#140a24] text-purple-300 border border-purple-500/20">
+                        <Tag className="w-2.5 h-2.5 text-rose-400" />
                         {tx.category || 'General'}
                       </span>
                     </td>
@@ -157,7 +154,7 @@ export const TransactionList = ({
 
                     {/* Amount */}
                     <td className="py-3 px-3 text-right font-mono font-bold">
-                      <span className={isIncome ? 'text-emerald-400' : 'text-rose-400'}>
+                      <span className={isIncome ? 'text-purple-300' : 'text-rose-400'}>
                         {isIncome ? '+' : '-'} {formatCurrency(tx.amount)}
                       </span>
                     </td>
@@ -168,7 +165,7 @@ export const TransactionList = ({
                         <button
                           type="button"
                           onClick={() => onEdit(tx)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-300 hover:bg-indigo-500/10 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-purple-500/15 transition-colors cursor-pointer"
                           title="Edit transaction"
                         >
                           <Edit className="w-3.5 h-3.5" />
@@ -176,7 +173,7 @@ export const TransactionList = ({
                         <button
                           type="button"
                           onClick={() => onDelete(tx)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer"
                           title="Delete transaction"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

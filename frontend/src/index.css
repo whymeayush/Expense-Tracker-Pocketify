@@ -8,8 +8,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #080c14;
-    color: #f1f5f9;
+    background-color: #090514;
+    color: #f8fafc;
     overflow-x: hidden;
   }
 }
@@ -24,92 +24,95 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 8, 28, 0.8);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.4);
+  background: rgba(139, 92, 246, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.6);
+  background: rgba(244, 63, 94, 0.6);
 }
 
-/* Glassmorphism cards */
+/* Glassmorphism cards with Purple & Red accents */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(18, 10, 32, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(168, 85, 247, 0.12);
 }
 
 .glass-card {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.7) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, rgba(28, 14, 48, 0.5) 0%, rgba(14, 7, 24, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(244, 63, 94, 0.35);
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
-}
-
-.terminal-window {
-  background: #0d1117;
-  border: 1px solid rgba(56, 189, 248, 0.15);
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 30px -5px rgba(16, 185, 129, 0.08);
+  box-shadow: 0 16px 36px -10px rgba(124, 58, 237, 0.25), 0 0 20px -5px rgba(244, 63, 94, 0.15);
 }
 
 /* Glow effects */
-.glow-emerald {
-  box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.35);
+.glow-purple {
+  box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.45);
 }
 
-.glow-rose {
-  box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.35);
+.glow-crimson {
+  box-shadow: 0 0 30px -5px rgba(244, 63, 94, 0.45);
 }
 
-.glow-indigo {
-  box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.35);
+.glow-gradient {
+  box-shadow: 0 0 35px -5px rgba(124, 58, 237, 0.35), 0 0 20px -5px rgba(244, 63, 94, 0.25);
 }
 
-/* Scanline / CRT effect for terminal */
-.crt-overlay {
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.25) 50%
-  ), linear-gradient(
-    90deg,
-    rgba(255, 0, 0, 0.02),
-    rgba(0, 255, 0, 0.01),
-    rgba(0, 0, 255, 0.02)
-  );
-  background-size: 100% 3px, 6px 100%;
-  pointer-events: none;
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #e11d48 100%);
+  color: #ffffff;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px -4px rgba(225, 29, 72, 0.4);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #8b5cf6 0%, #f43f5e 100%);
+  box-shadow: 0 8px 25px -4px rgba(244, 63, 94, 0.55), 0 0 15px rgba(139, 92, 246, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(30, 16, 50, 0.6);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(45, 22, 75, 0.8);
+  border-color: rgba(244, 63, 94, 0.5);
+  color: #ffffff;
+  box-shadow: 0 4px 15px -3px rgba(124, 58, 237, 0.3);
 }
 
 /* Animations */
 @keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.8; }
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.05); }
 }
 
 .animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
+  animation: pulseGlow 5s ease-in-out infinite;
 }
 
-@keyframes cursorBlink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+@keyframes floatSmooth {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
 
-.terminal-cursor {
-  display: inline-block;
-  width: 8px;
-  height: 18px;
-  background-color: #10b981;
-  vertical-align: middle;
-  animation: cursorBlink 1s infinite;
+.animate-float {
+  animation: floatSmooth 4s ease-in-out infinite;
 }

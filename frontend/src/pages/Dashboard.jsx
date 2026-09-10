@@ -8,15 +8,12 @@ import RadialGaugeCard from '../components/RadialGaugeCard';
 import TransactionList from '../components/TransactionList';
 import TransactionModal from '../components/TransactionModal';
 import ProfileModal from '../components/ProfileModal';
-import QuickTerminalDrawer from '../components/QuickTerminalDrawer';
 import {
   TrendingUp,
   TrendingDown,
   Wallet,
   Percent,
   PlusCircle,
-  Terminal,
-  FileSpreadsheet,
   RefreshCw,
   Sparkles,
   AlertCircle
@@ -48,7 +45,6 @@ export const Dashboard = () => {
   const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
   // Fetch Dashboard and Full Transaction Data
   const fetchData = useCallback(async () => {
@@ -109,18 +105,6 @@ export const Dashboard = () => {
     };
   }, [metrics]);
 
-  // Keyboard shortcut: Ctrl + ~ opens power terminal
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && (e.key === '`' || e.key === '~')) {
-        e.preventDefault();
-        setIsTerminalOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
   // Handle Add / Edit Income
   const handleSaveIncome = async (data) => {
     if (editingTransaction) {
@@ -129,7 +113,7 @@ export const Dashboard = () => {
       await api.addIncome(data);
       // Celebration confetti on income log!
       try {
-        confetti({ particleCount: 40, spread: 60, origin: { y: 0.85 } });
+        confetti({ particleCount: 50, spread: 70, origin: { y: 0.85 } });
       } catch {}
     }
     fetchData();
@@ -174,10 +158,10 @@ export const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080c14] text-slate-100 relative selection:bg-emerald-500/30 selection:text-emerald-300">
+    <div className="min-h-screen bg-[#090514] text-slate-100 relative selection:bg-purple-500/30 selection:text-rose-300">
       {/* Background ambient lighting */}
-      <div className="fixed top-0 left-1/4 w-96 h-96 bg-emerald-500/5 blur-[140px] pointer-events-none" />
-      <div className="fixed bottom-0 right-1/4 w-96 h-96 bg-indigo-500/5 blur-[140px] pointer-events-none" />
+      <div className="fixed top-0 left-1/4 w-96 h-96 bg-purple-600/10 blur-[150px] pointer-events-none animate-pulse-glow" />
+      <div className="fixed bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 blur-[150px] pointer-events-none animate-pulse-glow" />
 
       {/* Navigation Header */}
       <Navbar
@@ -191,7 +175,6 @@ export const Dashboard = () => {
           setEditingTransaction(null);
           setIsExpenseModalOpen(true);
         }}
-        onOpenQuickTerminal={() => setIsTerminalOpen(true)}
         onOpenProfile={() => setIsProfileModalOpen(true)}
         onDownloadIncome={() => api.downloadIncomeExcel()}
         onDownloadExpense={() => api.downloadExpenseExcel()}
@@ -203,11 +186,11 @@ export const Dashboard = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-              Hello, {user?.name ? user.name.split(' ')[0] : 'Ayush'} 👋
+              Welcome, {user?.name ? user.name.split(' ')[0] : 'Ayush'} 👋
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Here is your financial pulse and spending analytics for{' '}
-              <span className="text-emerald-400 font-semibold capitalize">{range}</span>.
+              Your financial pulse and spending analytics for{' '}
+              <span className="text-purple-300 font-semibold capitalize">{range}</span>.
             </p>
           </div>
 
@@ -218,9 +201,9 @@ export const Dashboard = () => {
                 setEditingTransaction(null);
                 setIsIncomeModalOpen(true);
               }}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-900/30 transition-all cursor-pointer"
             >
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle className="w-4 h-4 text-purple-200" />
               Add Income
             </button>
             <button
@@ -229,30 +212,30 @@ export const Dashboard = () => {
                 setEditingTransaction(null);
                 setIsExpenseModalOpen(true);
               }}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-slate-950 font-bold text-xs shadow-lg shadow-rose-500/20 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg shadow-rose-900/30 transition-all cursor-pointer"
             >
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle className="w-4 h-4 text-rose-200" />
               Add Expense
             </button>
             <button
               type="button"
               onClick={fetchData}
-              className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition-colors"
+              className="p-2.5 rounded-xl bg-[#140a24] hover:bg-[#1d0e34] text-slate-400 hover:text-white border border-purple-500/20 transition-colors cursor-pointer"
               title="Refresh Data"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-emerald-400' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-purple-400' : ''}`} />
             </button>
           </div>
         </div>
 
         {/* Error Alert */}
         {error && (
-          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4" />
               <span>{error}</span>
             </div>
-            <button onClick={fetchData} className="underline font-semibold hover:text-rose-300">
+            <button onClick={fetchData} className="underline font-semibold hover:text-rose-200 cursor-pointer">
               Retry
             </button>
           </div>
@@ -265,7 +248,7 @@ export const Dashboard = () => {
             amount={processedAnalytics.totalIncome}
             subtitle={`${metrics.incomeCount || 0} credits logged`}
             icon={TrendingUp}
-            variant="emerald"
+            variant="purple"
             badge="Income"
           />
           <StatCard
@@ -281,7 +264,7 @@ export const Dashboard = () => {
             amount={processedAnalytics.savings}
             subtitle={processedAnalytics.savings >= 0 ? 'Surplus wealth' : 'Deficit / Over budget'}
             icon={Wallet}
-            variant={processedAnalytics.savings >= 0 ? 'indigo' : 'amber'}
+            variant={processedAnalytics.savings >= 0 ? 'purple' : 'amber'}
             badge={processedAnalytics.savings >= 0 ? '+Positive' : '-Negative'}
           />
           <StatCard
@@ -290,7 +273,7 @@ export const Dashboard = () => {
             isCurrency={false}
             subtitle="Percentage retained"
             icon={Percent}
-            variant="emerald"
+            variant="purple"
             badge="Efficiency"
           />
         </div>
@@ -352,12 +335,6 @@ export const Dashboard = () => {
       <ProfileModal
         isOpen={isProfileModalOpen}
         onClose={() => setIsProfileModalOpen(false)}
-      />
-
-      <QuickTerminalDrawer
-        isOpen={isTerminalOpen}
-        onClose={() => setIsTerminalOpen(false)}
-        onRefreshData={fetchData}
       />
     </div>
   );

@@ -59,13 +59,13 @@ export const ProfileModal = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
-      <div className="glass-card w-full max-w-lg rounded-2xl p-6 border border-slate-700/80 shadow-2xl relative bg-[#0d1322] max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
+      <div className="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-purple-500/30 shadow-2xl relative bg-gradient-to-b from-[#1c0d32] to-[#0e071c] max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-purple-500/20">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-              <ShieldCheck className="w-5 h-5" />
+            <div className="p-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              <ShieldCheck className="w-5 h-5 text-rose-400" />
             </div>
             <div>
               <h3 className="text-base font-bold text-white">Account Settings & Security</h3>
@@ -75,7 +75,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-purple-500/20 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -83,7 +83,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
 
         {/* Section 1: Update Profile */}
         <div className="mt-5 space-y-3">
-          <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+          <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
             Personal Information
           </h4>
 
@@ -91,8 +91,8 @@ export const ProfileModal = ({ isOpen, onClose }) => {
             <div
               className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
                 profileMsg.type === 'success'
-                  ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
-                  : 'bg-rose-500/10 border border-rose-500/30 text-rose-400'
+                  ? 'bg-purple-500/20 border border-purple-500/30 text-purple-300'
+                  : 'bg-rose-500/20 border border-rose-500/30 text-rose-300'
               }`}
             >
               {profileMsg.text}
@@ -101,29 +101,29 @@ export const ProfileModal = ({ isOpen, onClose }) => {
 
           <form onSubmit={handleUpdateProfile} className="space-y-3">
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Name</label>
+              <label className="block text-xs text-slate-400 mb-1 font-medium">Name</label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-rose-500 transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Email Address</label>
+              <label className="block text-xs text-slate-400 mb-1 font-medium">Email Address</label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-rose-500 transition-colors"
                 />
               </div>
             </div>
@@ -132,7 +132,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
               <button
                 type="submit"
                 disabled={profileLoading}
-                className="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold transition-colors disabled:opacity-50"
+                className="px-4 py-2 rounded-xl btn-secondary text-xs font-semibold cursor-pointer disabled:opacity-50"
               >
                 {profileLoading ? 'Saving...' : 'Update Details'}
               </button>
@@ -141,8 +141,8 @@ export const ProfileModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Section 2: Change Password */}
-        <div className="mt-6 pt-5 border-t border-slate-800 space-y-3">
-          <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+        <div className="mt-6 pt-5 border-t border-purple-500/20 space-y-3">
+          <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
             Security & Password
           </h4>
 
@@ -150,8 +150,8 @@ export const ProfileModal = ({ isOpen, onClose }) => {
             <div
               className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
                 pwdMsg.type === 'success'
-                  ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
-                  : 'bg-rose-500/10 border border-rose-500/30 text-rose-400'
+                  ? 'bg-purple-500/20 border border-purple-500/30 text-purple-300'
+                  : 'bg-rose-500/20 border border-rose-500/30 text-rose-300'
               }`}
             >
               {pwdMsg.text}
@@ -160,47 +160,47 @@ export const ProfileModal = ({ isOpen, onClose }) => {
 
           <form onSubmit={handleUpdatePassword} className="space-y-3">
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Current Password</label>
+              <label className="block text-xs text-slate-400 mb-1 font-medium">Current Password</label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-rose-500 transition-colors"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">New Password</label>
+                <label className="block text-xs text-slate-400 mb-1 font-medium">New Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Min. 8 chars"
-                    className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-rose-500 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Confirm New Password</label>
+                <label className="block text-xs text-slate-400 mb-1 font-medium">Confirm New Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#120722]/80 border border-purple-500/25 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-rose-500 transition-colors"
                   />
                 </div>
               </div>
@@ -210,7 +210,7 @@ export const ProfileModal = ({ isOpen, onClose }) => {
               <button
                 type="submit"
                 disabled={pwdLoading}
-                className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md transition-colors disabled:opacity-50"
+                className="px-4 py-2 rounded-xl btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50"
               >
                 {pwdLoading ? 'Updating...' : 'Change Password'}
               </button>
